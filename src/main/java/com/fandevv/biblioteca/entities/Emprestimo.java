@@ -36,7 +36,7 @@ public class Emprestimo {
     @JoinColumn(name = "livro_id")
     private Livro livro;
 
-    @OneToOne(mappedBy = "emprestimo", cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "emprestimo")
     private Multa multa;
 
     public Emprestimo() {
