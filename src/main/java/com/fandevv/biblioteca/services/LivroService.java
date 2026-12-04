@@ -8,6 +8,7 @@ import com.fandevv.biblioteca.repositories.AutorRepository;
 import com.fandevv.biblioteca.repositories.CategoriaRepository;
 import com.fandevv.biblioteca.repositories.LivroRepository;
 import com.fandevv.biblioteca.services.exceptions.DatabaseException;
+import com.fandevv.biblioteca.services.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
@@ -26,6 +27,18 @@ public class LivroService {
 
     @Autowired
     private CategoriaRepository categoriaRepository;
+
+    @Transactional(readOnly = true)
+    public Page<LivroDTO> findAll(Pageable pageable) {
+        Page<Livro> result = repository.findAll(pageable);
+        return result.map(x -> new LivroDTO(x));
+    }
+
+    @Transactional(readOnly = true)
+    public LivroDTO findById(Long id) {
+        Livro livro = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Recurso não encontrado"));
+        return new LivroDTO(livro);
+    }
 
     @Transactional(readOnly = true)
     public Page<LivroDTO> findLivrosByParams(String titulo, Long autorId, Long categoriaId, Pageable pageable) {

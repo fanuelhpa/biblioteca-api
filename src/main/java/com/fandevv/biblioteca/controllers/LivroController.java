@@ -18,6 +18,18 @@ public class LivroController {
     @Autowired
     private LivroService service;
 
+    @GetMapping
+    public ResponseEntity<Page<LivroDTO>> findAll(Pageable pageable) {
+        Page<LivroDTO> pageDTO = service.findAll(pageable);
+        return ResponseEntity.ok(pageDTO);
+    }
+
+    @GetMapping(value = "/{id}")
+    public ResponseEntity<LivroDTO> findById(@PathVariable Long id) {
+        LivroDTO dto = service.findById(id);
+        return ResponseEntity.ok(dto);
+    }
+
     @GetMapping(value = "/buscar")
     public ResponseEntity<Page<LivroDTO>> findLivroByParams(
             @RequestParam(defaultValue = "") String titulo,

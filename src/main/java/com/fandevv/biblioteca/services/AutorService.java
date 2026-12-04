@@ -30,7 +30,7 @@ public class AutorService {
 
     @Transactional(readOnly = true)
     public AutorDTO findById(Long id) {
-        Autor autor = repository.findById(id).orElseThrow(() ->new ResourceNotFoundException("Recurso não encontrado"));
+        Autor autor = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Recurso não encontrado"));
         return new AutorDTO(autor);
     }
 
