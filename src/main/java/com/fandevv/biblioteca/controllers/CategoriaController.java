@@ -32,7 +32,7 @@ public class CategoriaController {
     @PostMapping
     public ResponseEntity<CategoriaDTO> insert(@RequestBody CategoriaDTO dto) {
         dto = service.insert(dto);
-        URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{uri}")
+        URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
                 .buildAndExpand(dto.getId()).toUri();
         return ResponseEntity.created(uri).body(dto);
     }

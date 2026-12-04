@@ -6,7 +6,10 @@ public class LivroDTO {
 
     private Long id;
     private String titulo;
-    private Integer anoPubicacao;
+    private String isbn;
+    private Integer anoPublicacao;
+    private Integer quantidadeTotal;
+    private Integer quantidadeDisponivel;
     private AutorDTO autor;
     private CategoriaDTO categoria;
 
@@ -14,10 +17,13 @@ public class LivroDTO {
 
     }
 
-    public LivroDTO(Long id, String titulo, Integer anoPubicacao, AutorDTO autor, CategoriaDTO categoria) {
+    public LivroDTO(Long id, String titulo, String isbn, Integer anoPubicacao, Integer quantidadeTotal, Integer quantidadeDisponivel, AutorDTO autor, CategoriaDTO categoria) {
         this.id = id;
         this.titulo = titulo;
-        this.anoPubicacao = anoPubicacao;
+        this.isbn = isbn;
+        this.anoPublicacao = anoPubicacao;
+        this.quantidadeTotal = quantidadeTotal;
+        this.quantidadeDisponivel = quantidadeDisponivel;
         this.autor = autor;
         this.categoria = categoria;
     }
@@ -25,7 +31,10 @@ public class LivroDTO {
     public LivroDTO(Livro entity) {
         id = entity.getId();
         titulo = entity.getTitulo();
-        anoPubicacao = entity.getAnoPublicacao();
+        isbn = entity.getIsbn();
+        anoPublicacao = entity.getAnoPublicacao();
+        quantidadeTotal = entity.getQuantidadeTotal();
+        quantidadeDisponivel = entity.getQuantidadeDisponivel();
         autor = new AutorDTO(entity.getAutor());
         categoria = new CategoriaDTO(entity.getCategoria());
     }
@@ -38,8 +47,20 @@ public class LivroDTO {
         return titulo;
     }
 
-    public Integer getAnoPubicacao() {
-        return anoPubicacao;
+    public String getIsbn() {
+        return isbn;
+    }
+
+    public Integer getAnoPublicacao() {
+        return anoPublicacao;
+    }
+
+    public Integer getQuantidadeTotal() {
+        return quantidadeTotal;
+    }
+
+    public Integer getQuantidadeDisponivel() {
+        return quantidadeDisponivel;
     }
 
     public AutorDTO getAutor() {
