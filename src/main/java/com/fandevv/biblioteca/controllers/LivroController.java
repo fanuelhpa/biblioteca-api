@@ -48,4 +48,11 @@ public class LivroController {
                 .buildAndExpand(dto.getId()).toUri();
         return ResponseEntity.created(uri).body(dto);
     }
+
+    @PutMapping(value = "/{id}")
+    public ResponseEntity<LivroDTO> update(@PathVariable Long id, @RequestBody LivroDTO livroDto) {
+        livroDto = service.update(id, livroDto);
+        return ResponseEntity.ok(livroDto);
+    }
+
 }

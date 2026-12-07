@@ -9,6 +9,7 @@ import com.fandevv.biblioteca.repositories.CategoriaRepository;
 import com.fandevv.biblioteca.repositories.LivroRepository;
 import com.fandevv.biblioteca.services.exceptions.DatabaseException;
 import com.fandevv.biblioteca.services.exceptions.ResourceNotFoundException;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
@@ -68,6 +69,24 @@ public class LivroService {
             return new LivroDTO(livro);
         } catch(DataIntegrityViolationException e) {
             throw new DatabaseException("O isbn deve ser único");
+        }
+    }
+
+    @Transactional
+    public LivroDTO update(Long id, LivroDTO dto) {
+        try {
+            Livro livro = repository.getReferenceById(id);
+            livro.setQuantidadeTotal(dto.getQuantidadeTotal());
+            livro.setQuantidadeDisponivel(dto.getQuantidadeDisponivel());
+
+            Categoria categoria = categoriaRepository.getReferenceById(dto.getCategoria().getId());
+            livro.setCategoria(categoria);
+
+            livro = repository.save(livro);
+            return new LivroDTO(livro);
+
+        } catch(EntityNotFoundException e) {
+            throw new ResourceNotFoundException("Recurso não encontrado");
         }
     }
 }
