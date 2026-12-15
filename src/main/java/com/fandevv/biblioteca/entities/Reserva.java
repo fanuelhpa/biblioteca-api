@@ -15,20 +15,18 @@ public class Reserva {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotNull(message = "Campo data de reserva obrigatório")
+    @Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE")
     private LocalDate dataReserva;
 
-    @NotNull(message = "Campo data de expiração obrigatório")
+    @Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE")
     private LocalDate dataExpiracao;
 
     private StatusReserva status;
 
-    @NotNull(message = "Campo usuário obrigatório")
     @ManyToOne
     @JoinColumn(name = "usuario_id")
     private Usuario usuario;
 
-    @NotNull(message = "Campo livro obrigatório")
     @ManyToOne
     @JoinColumn(name = "livro_id")
     private Livro livro;

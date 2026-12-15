@@ -16,22 +16,21 @@ public class Emprestimo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotNull(message = "Campo obrigatório")
+    @Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE")
     private LocalDate dataEmprestimo;
 
-    @NotNull(message = "Campo obrigatório")
+    @Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE")
     private LocalDate dataPrevistaDevolucao;
 
-    @Nullable
+    @Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE")
     private LocalDate dataDevolucao;
+
     private StatusEmprestimo status;
 
-    @NotNull(message = "Campo usuario obrigatório")
     @ManyToOne
     @JoinColumn(name = "usuario_id")
     private Usuario usuario;
 
-    @NotNull(message = "Campo livro obrigatório")
     @ManyToOne
     @JoinColumn(name = "livro_id")
     private Livro livro;
