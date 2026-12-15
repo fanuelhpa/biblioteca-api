@@ -4,21 +4,22 @@ import com.fandevv.biblioteca.enums.StatusEmprestimo;
 import com.fandevv.biblioteca.projections.UsuarioEmprestimoProjection;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class UsuarioEmprestimoDTO {
 
     private String nomeUsuario;
     private String tituloLivro;
-    private LocalDate dataEmprestimo;
-    private LocalDate dataPrevistaDevolucao;
-    private LocalDate dataDevolucao;
+    private LocalDateTime dataEmprestimo;
+    private LocalDateTime dataPrevistaDevolucao;
+    private LocalDateTime dataDevolucao;
     private StatusEmprestimo statusEmprestimo;
 
     public UsuarioEmprestimoDTO() {
 
     }
 
-    public UsuarioEmprestimoDTO(String nomeUsuario, String tituloLivro, LocalDate dataEmprestimo, LocalDate dataPrevistaDevolucao, LocalDate dataDevolucao, StatusEmprestimo statusEmprestimo) {
+    public UsuarioEmprestimoDTO(String nomeUsuario, String tituloLivro, LocalDateTime dataEmprestimo, LocalDateTime dataPrevistaDevolucao, LocalDateTime dataDevolucao, StatusEmprestimo statusEmprestimo) {
         this.nomeUsuario = nomeUsuario;
         this.tituloLivro = tituloLivro;
         this.dataEmprestimo = dataEmprestimo;
@@ -45,15 +46,15 @@ public class UsuarioEmprestimoDTO {
         return tituloLivro;
     }
 
-    public LocalDate getDataEmprestimo() {
+    public LocalDateTime getDataEmprestimo() {
         return dataEmprestimo;
     }
 
-    public LocalDate getDataPrevistaDevolucao() {
+    public LocalDateTime getDataPrevistaDevolucao() {
         return dataPrevistaDevolucao;
     }
 
-    public LocalDate getDataDevolucao() {
+    public LocalDateTime getDataDevolucao() {
         return dataDevolucao;
     }
 
