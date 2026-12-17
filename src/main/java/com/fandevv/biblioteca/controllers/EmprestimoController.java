@@ -3,6 +3,8 @@ package com.fandevv.biblioteca.controllers;
 import com.fandevv.biblioteca.dto.EmprestimoDTO;
 import com.fandevv.biblioteca.services.EmprestimoService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -19,6 +21,12 @@ public class EmprestimoController {
     @GetMapping(value = "/{id}")
     public ResponseEntity<EmprestimoDTO> findById(@PathVariable Long id) {
         EmprestimoDTO dto = service.findById(id);
+        return ResponseEntity.ok(dto);
+    }
+
+    @GetMapping
+    public ResponseEntity<Page<EmprestimoDTO>> findAll(Pageable pageable) {
+        Page<EmprestimoDTO> dto = service.findAll(pageable);
         return ResponseEntity.ok(dto);
     }
 
