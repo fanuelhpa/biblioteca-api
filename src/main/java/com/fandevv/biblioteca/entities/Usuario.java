@@ -95,6 +95,14 @@ public class Usuario {
         this.status = status;
     }
 
+    public List<Emprestimo> getEmprestimos() {
+        return emprestimos;
+    }
+
+    public List<Reserva> getReservas() {
+        return reservas;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
