@@ -37,4 +37,10 @@ public class EmprestimoController {
                 .buildAndExpand(dto.getId()).toUri();
         return ResponseEntity.created(uri).body(dto);
     }
+
+    @PatchMapping(value = "/{id}/devolver")
+    public ResponseEntity<EmprestimoDTO> bookReturn(@PathVariable Long id) {
+        EmprestimoDTO dto = service.bookReturn(id);
+        return ResponseEntity.ok(dto);
+    }
 }

@@ -1,14 +1,15 @@
 package com.fandevv.biblioteca.services;
 
 import com.fandevv.biblioteca.dto.EmprestimoDTO;
-import com.fandevv.biblioteca.dto.UsuarioEmprestimoDTO;
 import com.fandevv.biblioteca.entities.Emprestimo;
 import com.fandevv.biblioteca.entities.Livro;
+import com.fandevv.biblioteca.entities.Multa;
 import com.fandevv.biblioteca.entities.Usuario;
 import com.fandevv.biblioteca.enums.StatusEmprestimo;
 import com.fandevv.biblioteca.enums.StatusUsuario;
 import com.fandevv.biblioteca.repositories.EmprestimoRepository;
 import com.fandevv.biblioteca.repositories.LivroRepository;
+import com.fandevv.biblioteca.repositories.MultaRepository;
 import com.fandevv.biblioteca.repositories.UsuarioRepository;
 import com.fandevv.biblioteca.services.exceptions.BusinessRuleException;
 import com.fandevv.biblioteca.services.exceptions.ResourceNotFoundException;
@@ -21,7 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
-import java.util.List;
+import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 
 @Service
@@ -38,6 +39,9 @@ public class EmprestimoService {
 
     @Autowired
     private UsuarioService usuarioService;
+
+    @Autowired
+    private MultaRepository multaRepository;
 
     @Transactional(readOnly = true)
     public EmprestimoDTO findById(Long id) {
@@ -85,5 +89,34 @@ public class EmprestimoService {
         entity = repository.save(entity);
 
         return new EmprestimoDTO(entity);
+    }
+
+    @Transactional
+    public EmprestimoDTO bookReturn(Long id) {
+
+        Emprestimo emprestimo = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Recurso não encontrado"));
+        if(emprestimo.getStatus().equals(StatusEmprestimo.DEVOLVIDO)) {
+            throw new BusinessRuleException("Emprestimo já devolvido.");
+        }
+        emprestimo.getLivro().setQuantidadeDisponivel(emprestimo.getLivro().getQuantidadeDisponivel() + 1);
+        emprestimo.setDataDevolucao(LocalDate.ofInstant(Instant.now(), ZoneId.systemDefault()));
+
+        if(emprestimo.getDataDevolucao().isAfter(emprestimo.getDataPrevistaDevolucao())) {
+            LocalDate dataDevolucao = emprestimo.getDataDevolucao();
+            LocalDate dataPrevistaDevolucao = emprestimo.getDataPrevistaDevolucao();
+            long dias = ChronoUnit.DAYS.between(dataPrevistaDevolucao, dataDevolucao);
+            double valorAPagar = dias * 1.00;
+            Multa multa = new Multa();
+            multa.setValor(valorAPagar);
+            multa.setEmprestimo(emprestimo);
+            multaRepository.save(multa);
+            Usuario usuario = emprestimo.getUsuario();
+            usuario.setStatus(StatusUsuario.BLOQUEADO);
+            usuarioRepository.save(usuario);
+        }
+
+        emprestimo.setStatus(StatusEmprestimo.DEVOLVIDO);
+        emprestimo = repository.save(emprestimo);
+        return new EmprestimoDTO(emprestimo);
     }
 }
